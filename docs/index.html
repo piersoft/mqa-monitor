@@ -313,7 +313,7 @@ footer p{max-width:78ch}
     <option value="delta-desc">Chi sale di più (7 giorni)</option>
     <option value="delta1-asc">Chi è sceso nell’ultima rilevazione</option>
     <option value="delta1-desc">Chi è salito nell’ultima rilevazione</option>
-    <option value="n-desc">Numero di dataset</option>
+    <option value="n-desc">Dataset misurati</option>
     <option value="nome-asc">Nome</option>
   </select>
   <select id="filtro" aria-label="Filtro per giudizio">
@@ -330,7 +330,7 @@ footer p{max-width:78ch}
   <thead>
     <tr>
       <th scope="col" id="col-ente">Ente</th>
-      <th scope="col" class="num">Dataset</th>
+      <th scope="col" class="num" title="Dataset dell’ente che su data.europa.eu hanno un punteggio MQA: possono essere meno di quelli pubblicati su dati.gov.it">Dataset misurati</th>
       <th scope="col" class="num">Punteggio</th>
       <th scope="col" class="num">7 giorni</th>
       <th scope="col" class="nascondi-stretto">Andamento</th>
@@ -359,8 +359,13 @@ footer p{max-width:78ch}
   l’indisponibilità temporanea di un server, che riduce l’accessibilità per poi
   ripristinarla il giorno successivo.</p>
 
+  <p>La colonna <em>Dataset misurati</em> conta i dataset dell’ente che su
+  data.europa.eu hanno un punteggio MQA. Può essere inferiore al numero di dataset
+  pubblicati su dati.gov.it: alcuni non arrivano su data.europa.eu, altri vi
+  arrivano ma restano in attesa del calcolo del punteggio.</p>
+
   <p>Nel grafico del dettaglio, passando sopra un punto ne compaiono data,
-  punteggio, variazione rispetto alla rilevazione precedente e numero di dataset.
+  punteggio, variazione rispetto alla rilevazione precedente e numero di dataset misurati.
   La scala verticale si adatta all’escursione della singola serie, non all’intero
   intervallo 0–7,5: variazioni di pochi centesimi sarebbero altrimenti
   impercettibili.</p>
@@ -591,7 +596,7 @@ function agganciaGrafico(riga){
       : v === 0 ? ' <span class="scarto fermo">invariato</span>'
       : ` <span class="scarto ${v > 0 ? 'su' : 'giu'}">${v > 0 ? '+' : ''}${d.delta}</span>`;
     eti.className = riposo ? 'valore-punto riposo' : 'valore-punto';
-    eti.innerHTML = `<strong>${d.data}</strong> · ${d.val}${segno} · ${d.n} dataset`;
+    eti.innerHTML = `<strong>${d.data}</strong> · ${d.val}${segno} · ${d.n} dataset misurati`;
   };
   const aRiposo = () => {
     if (ultimo) scrivi(ultimo, true);
@@ -629,7 +634,7 @@ function dettaglio(e, i){
       <div class="esito" data-esito="${e.id}"></div>
     </div>` : ''}
     <table class="rilevazioni">
-      <tr><th>Rilevazione</th><th>Punteggio</th><th>Dataset</th></tr>${righe}
+      <tr><th>Rilevazione</th><th>Punteggio</th><th>Dataset misurati</th></tr>${righe}
     </table>
   </div></td></tr>`;
 }
